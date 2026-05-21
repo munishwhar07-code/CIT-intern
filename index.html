@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nestmate</title>
+  <link rel="stylesheet" href="style.css"
+ </head>
+<body>
+  <div class="app">
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+      <a href="#home" class="logo"><span>Nest</span>mate<em>.</em></a>
+      <nav class="nav-links">
+        <a href="#listings">Listings</a>
+        <a href="#how">How It Works</a>
+        <a href="#services">Services</a>
+      </nav>
+      <button class="btn btn-primary">List Your PG</button>
+    </header>
+
+    <!-- HERO -->
+    <section id="home" class="hero">
+      <div class="hero-overlay"></div>
+      <img src="https://images.unsplash.com/photo-1555854877-bab0e564b8d5?w=1200&q=80" alt="Students" class="hero-bg" />
+      <div class="hero-content">
+        <span class="hero-tag">🎓 Tamil Nadu Student Living Platform</span>
+        <h1>Your <em>Nest</em> Away<br />From Home</h1>
+        <p>Verified PGs, honest mess ratings, and local services — built for students in Tamil Nadu college towns.</p>
+        <div class="search-bar">
+          <input type="text" id="search-input" placeholder="Search college or area (e.g. TCE Madurai…)" />
+          <button class="btn btn-primary" onclick="renderCards()">Search</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATS -->
+    <section class="stats">
+      <div class="stat"><strong>2,400+</strong><span>Verified Listings</span></div>
+      <div class="stat"><strong>18,000+</strong><span>Students Helped</span></div>
+      <div class="stat"><strong>120+</strong><span>College Towns</span></div>
+      <div class="stat"><strong>98%</strong><span>Freshness Score</span></div>
+    </section>
+
+    <!-- LISTINGS -->
+    <section id="listings" class="section listings-section">
+      <div class="container">
+        <span class="section-tag">Verified Listings</span>
+        <h2 class="section-title">Find Your Stay &amp; Eat</h2>
+        <div class="tabs">
+          <button class="tab active" id="tab-pg" onclick="switchTab('pg')">🏠 PG / Hostel</button>
+          <button class="tab" id="tab-mess" onclick="switchTab('mess')">🍱 Mess / Food</button>
+        </div>
+        <div class="cards-grid" id="cards-grid"></div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section id="how" class="section how-section">
+      <div class="container">
+        <span class="section-tag">Simple Process</span>
+        <h2 class="section-title">Settle in 3 steps</h2>
+        <div class="steps">
+          <div class="step">
+            <div class="step-icon">🔍</div>
+            <strong>Search</strong>
+            <p>Enter your college or area across Tamil Nadu.</p>
+          </div>
+          <div class="step">
+            <div class="step-icon">📋</div>
+            <strong>Compare</strong>
+            <p>Check freshness scores and honest student reviews.</p>
+          </div>
+          <div class="step">
+            <div class="step-icon">🏠</div>
+            <strong>Settle</strong>
+            <p>Contact owners directly. No broker. Move in fast.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" class="section services-section">
+      <div class="container">
+        <span class="section-tag">Settle Tab</span>
+        <h2 class="section-title">Everything a fresher needs</h2>
+        <div class="services-grid">
+          <div class="service-chip">🧺 Laundry</div>
+          <div class="service-chip">📋 Xerox</div>
+          <div class="service-chip">🛵 Auto</div>
+          <div class="service-chip">📚 Books</div>
+          <div class="service-chip">💇 Salon</div>
+          <div class="service-chip">🏋️ Gym</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="logo footer-logo"><span>Nest</span>mate<em>.</em></div>
+      <p>Your home away from home · Tamil Nadu's student living platform · © 2026</p>
+      <div class="footer-links">
+        <a href="#listings">Find PG</a>
+        <a href="#listings">Find Mess</a>
+        <a href="#services">Services</a>
+        <a href="#how">How It Works</a>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    const LISTINGS = [
+      { id:1, type:"pg",   name:"Sri Lakshmi PG",      area:"Thiruparankundram", price:"₹4,500", tag:"Girls Only", fresh:98, rating:"4.7", img:"https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=500&q=80" },
+      { id:2, type:"pg",   name:"Ganesh Men's Hostel",  area:"Kodimangalam",      price:"₹3,800", tag:"Boys Only",  fresh:85, rating:"4.4", img:"https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=500&q=80" },
+      { id:3, type:"mess", name:"Murugan Mess",          area:"Thiruparankundram", price:"₹2,200", tag:"✔ Qty Honest", fresh:95, rating:"4.6", img:"https://images.unsplash.com/photo-1567521464027-f127ff144326?w=500&q=80" },
+      { id:4, type:"mess", name:"Annapoorna Bhavan",     area:"Anna Nagar",        price:"₹1,900", tag:"⚠ Qty Drops",  fresh:72, rating:"4.3", img:"https://images.unsplash.com/photo-1546833998-877b37c2e5c6?w=500&q=80" },
+    ];
+
+    let currentTab = "pg";
+
+    function switchTab(tab) {
+      currentTab = tab;
+      document.getElementById("tab-pg").classList.toggle("active", tab === "pg");
+      document.getElementById("tab-mess").classList.toggle("active", tab === "mess");
+      renderCards();
+    }
+
+    function renderCards() {
+      const query = document.getElementById("search-input").value.toLowerCase();
+      const grid = document.getElementById("cards-grid");
+      const filtered = LISTINGS.filter(l =>
+        l.type === currentTab &&
+        (query === "" || l.name.toLowerCase().includes(query) || l.area.toLowerCase().includes(query))
+      );
+
+      if (!filtered.length) {
+        grid.innerHTML = `<p class="no-results">No results for "${document.getElementById("search-input").value}"</p>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => {
+        const freshCls = item.fresh >= 90 ? "high" : item.fresh >= 70 ? "mid" : "low";
+        return `
+          <article class="card">
+            <div class="card-img-wrap">
+              <img src="${item.img}" alt="${item.name}" class="card-img" />
+              <span class="card-tag">${item.tag}</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-name">${item.name}</h3>
+              <p class="card-area">📍 ${item.area}</p>
+              <div class="card-row">
+                <span class="fresh fresh-${freshCls}">⚡ ${item.fresh}% Fresh</span>
+                <span class="rating">★ ${item.rating}</span>
+              </div>
+              <div class="card-footer">
+                <strong class="price">${item.price}<span>/mo</span></strong>
+                <button class="btn btn-sm">Contact</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    // Live search on input
+    document.getElementById("search-input").addEventListener("input", renderCards);
+
+    // Initial render
+    renderCards();
+  </script>
+</body>
+</html>
